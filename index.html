@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Capture — Screen + Mic to MP4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <div class="app-shell glass">
+      <header class="app-header">
+        <div class="brand">
+          <span class="logo-glow"></span>
+          <h1 class="title">Neon Capture</h1>
+        </div>
+        <div class="record-indicator" id="recordIndicator" aria-live="polite" hidden>
+          <span class="rec-dot"></span>
+          <span class="rec-text">REC</span>
+          <span class="timer" id="timer">00:00</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="controls">
+          <button id="startBtn" class="btn btn-primary glow" aria-label="Start recording">
+            <span class="btn-icon">⏺</span>
+            <span>Start Recording</span>
+          </button>
+          <button id="stopBtn" class="btn btn-danger glow" aria-label="Stop recording" disabled>
+            <span class="btn-icon">⏹</span>
+            <span>Stop</span>
+          </button>
+          <button id="downloadBtn" class="btn btn-success glow" aria-label="Download recording" disabled>
+            <span class="btn-icon">⬇</span>
+            <span>Download MP4</span>
+          </button>
+        </section>
+
+        <section class="status" id="statusArea" aria-live="polite">
+          <p id="hint">Your microphone will be merged with the captured screen. Conversion to MP4 happens locally.</p>
+          <div id="convertProgress" class="convert hidden">
+            <div class="progress-label">Converting to MP4… <span id="convertPct">0%</span></div>
+            <div class="progress-bar"><span id="progressFill"></span></div>
+          </div>
+          <p id="mobileNotice" class="notice hidden">Screen recording is best on desktop browsers (Chrome, Edge, Firefox). On mobile, capturing the screen may be limited.</p>
+        </section>
+
+        <section class="preview glass-soft">
+          <video id="preview" playsinline controls></video>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>All in-browser • No uploads • Futuristic UI</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

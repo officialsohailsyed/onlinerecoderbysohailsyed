@@ -1,0 +1,163 @@
+:root{
+  --bg-1:#0b0f1a;
+  --bg-2:#0a0820;
+  --glass-bg: rgba(255,255,255,0.05);
+  --glass-stroke: rgba(255,255,255,0.12);
+  --text:#d9e2ff;
+  --muted:#8aa0c7;
+  --cyan:#32e0ff;
+  --purple:#8a2be2;
+  --blue:#3a86ff;
+  --hotpink:#ff3cac;
+  --danger:#ff4757;
+  --success:#2ed573;
+  --shadow: 0 10px 40px rgba(0,0,0,0.45);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Orbitron', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  color:var(--text);
+  background: radial-gradient(1200px 800px at 10% 10%, rgba(58,134,255,0.12), transparent 60%),
+              radial-gradient(1000px 900px at 90% 20%, rgba(138,43,226,0.16), transparent 60%),
+              linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  overflow-x:hidden;
+}
+
+/* Background canvas with glow particles */
+#bg-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  filter: drop-shadow(0 0 12px rgba(50,224,255,0.25)) drop-shadow(0 0 24px rgba(138,43,226,0.2));
+}
+
+.app-shell{
+  max-width:1100px;
+  margin: 5vh auto;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid var(--glass-stroke);
+  box-shadow: var(--shadow), 0 0 60px rgba(58,134,255,0.18), inset 0 0 40px rgba(255,255,255,0.02);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  display:flex;align-items:center;gap:14px;
+}
+.title{
+  margin:0; font: 800 28px 'Audiowide', 'Orbitron', sans-serif; letter-spacing: 1px;
+  text-shadow: 0 0 14px rgba(50,224,255,0.45), 0 0 28px rgba(138,43,226,0.4);
+}
+.logo-glow{
+  width:16px;height:16px;border-radius:50%;
+  background: radial-gradient(circle at 35% 35%, var(--cyan), var(--purple));
+  box-shadow: 0 0 20px var(--cyan), 0 0 36px var(--purple);
+}
+
+.record-indicator{
+  display:flex;align-items:center;gap:10px;
+  font-weight:700; letter-spacing:1px;
+}
+.rec-dot{
+  width:12px;height:12px;border-radius:50%;
+  background: var(--danger);
+  box-shadow: 0 0 8px var(--danger), 0 0 16px rgba(255,71,87,0.6);
+  animation: blink 1s infinite;
+}
+.rec-text{color:var(--danger)}
+.timer{color:var(--text); opacity:0.9}
+
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0.25}}
+
+.content{margin-top:20px}
+.controls{display:flex; flex-wrap:wrap; gap:14px; align-items:center}
+
+.btn{
+  --glow: 0 0 10px rgba(50,224,255,0.6), 0 0 20px rgba(138,43,226,0.5);
+  display:inline-flex; align-items:center; gap:10px;
+  border:none; outline:none; cursor:pointer;
+  padding: 14px 20px; border-radius:14px;
+  color:var(--text); font-weight:700; letter-spacing:0.6px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.14);
+  box-shadow: var(--shadow), var(--glow);
+  position:relative; isolation:isolate;
+  transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn .btn-icon{font-size:18px}
+.btn:hover{transform: translateY(-1px) scale(1.01); box-shadow: var(--shadow), 0 0 18px rgba(50,224,255,0.75), 0 0 32px rgba(138,43,226,0.5)}
+.btn:active{transform: translateY(0) scale(0.99)}
+.btn:disabled{opacity:0.55; cursor:not-allowed; filter:grayscale(0.3)}
+
+.btn::after{
+  content:""; position:absolute; inset:-2px; border-radius:inherit; z-index:-1;
+  background: linear-gradient(135deg, rgba(50,224,255,0.55), rgba(138,43,226,0.55), rgba(58,134,255,0.55));
+  opacity:0.0; filter: blur(16px);
+  transition: opacity .25s ease;
+}
+.btn:hover::after{opacity:0.9}
+
+.btn-primary{ color:#d8f7ff }
+.btn-danger{ color:#ffe1e6 }
+.btn-success{ color:#e1ffe9 }
+
+/* Pulsing state when recording */
+.btn-primary.recording{
+  animation: pulse 1.2s infinite;
+  box-shadow: var(--shadow), 0 0 22px rgba(50,224,255,0.85), 0 0 40px rgba(138,43,226,0.6);
+}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+.status{margin-top:12px;color:var(--muted)}
+.convert{margin-top:8px}
+.progress-label{font-size:14px;margin-bottom:8px}
+.progress-bar{height:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:999px;overflow:hidden}
+.progress-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg, var(--cyan), var(--purple)); box-shadow: 0 0 10px rgba(50,224,255,0.6)}
+.hidden{display:none}
+.notice{margin-top:10px;color:#ffd2a6}
+
+.preview{
+  margin-top:18px; padding:14px; border-radius:16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: inset 0 0 24px rgba(255,255,255,0.04), 0 0 28px rgba(58,134,255,0.14);
+}
+#preview{width:100%; max-height:65vh; border-radius:12px; background:#000}
+
+.app-footer{margin-top:18px; text-align:center; color:var(--muted); font-size:12px}
+
+/* Subtle floating glow orbs via pseudo elements */
+.glass{position:relative}
+.glass::before, .glass::after{
+  content:""; position:absolute; width:280px; height:280px; border-radius:50%; filter: blur(60px); opacity:0.25; z-index:-1;
+  background: radial-gradient(circle at 30% 30%, rgba(50,224,255,0.9), transparent 60%);
+  animation: float 14s ease-in-out infinite alternate;
+}
+.glass::after{
+  right:-80px; top:-60px; background: radial-gradient(circle at 60% 40%, rgba(138,43,226,0.9), transparent 60%); animation-duration:18s
+}
+
+.glass-soft{position:relative}
+.glass-soft::before{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none; border:1px solid rgba(255,255,255,0.08)}
+
+@keyframes float{from{transform:translateY(-8px)} to{transform:translateY(8px)}}
+
+/* Responsive */
+@media (max-width: 820px){
+  .app-shell{margin:16px; padding:18px}
+  .title{font-size:22px}
+  .controls{gap:10px}
+  #preview{max-height:50vh}
+}
