@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AirDraw — Hand Tracking</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>AirDraw</h1>
+        <div class="controls">
+          <label class="control">
+            <span>Color</span>
+            <input type="color" id="penColor" value="#ff4757" />
+          </label>
+          <label class="control">
+            <span>Size</span>
+            <input type="range" id="penSize" min="1" max="24" value="6" />
+          </label>
+          <label class="control">
+            <span>Smooth</span>
+            <input type="checkbox" id="smoothToggle" checked />
+          </label>
+          <label class="control">
+            <span>Show landmarks</span>
+            <input type="checkbox" id="landmarksToggle" />
+          </label>
+          <button id="clearBtn">Clear</button>
+          <button id="saveBtn">Save</button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlayCanvas"></canvas>
+        <canvas id="drawCanvas"></canvas>
+        <div id="status" class="status">Initializing…</div>
+      </main>
+
+      <footer class="app-footer">
+        <p>Pinch thumb + index to draw. Release to stop. Works best with good lighting.</p>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

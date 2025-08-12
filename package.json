@@ -1,0 +1,12 @@
+{
+  "name": "airdraw-hand-tracking",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Browser camera app to draw in the air via hand tracking (MediaPipe).",
+  "scripts": {
+    "dev": "http-server -p 5173 -c-1 ./ | cat"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
