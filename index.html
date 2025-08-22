@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI QR Code Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <i class="fas fa-qrcode"></i>
+                    AI QR Code Generator
+                </h1>
+                <p class="subtitle">Create beautiful, scannable QR codes with AI-powered styling</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="generator-section">
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="qr-input" class="input-label">
+                            <i class="fas fa-edit"></i>
+                            Enter your text or URL
+                        </label>
+                        <textarea 
+                            id="qr-input" 
+                            class="text-input" 
+                            placeholder="Enter text, URL, or any data you want to encode..."
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="options-grid">
+                        <div class="option-group">
+                            <label class="option-label">
+                                <i class="fas fa-palette"></i>
+                                Style Theme
+                            </label>
+                            <select id="style-theme" class="select-input">
+                                <option value="classic">Classic</option>
+                                <option value="modern">Modern</option>
+                                <option value="artistic">Artistic</option>
+                                <option value="minimal">Minimal</option>
+                                <option value="gradient">Gradient</option>
+                                <option value="neon">Neon</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                Size
+                            </label>
+                            <select id="qr-size" class="select-input">
+                                <option value="200">Small (200px)</option>
+                                <option value="300" selected>Medium (300px)</option>
+                                <option value="400">Large (400px)</option>
+                                <option value="500">Extra Large (500px)</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">
+                                <i class="fas fa-shield-alt"></i>
+                                Error Correction
+                            </label>
+                            <select id="error-correction" class="select-input">
+                                <option value="L">Low (~7%)</option>
+                                <option value="M" selected>Medium (~15%)</option>
+                                <option value="Q">Quartile (~25%)</option>
+                                <option value="H">High (~30%)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="color-section">
+                        <div class="color-group">
+                            <label class="option-label">
+                                <i class="fas fa-square"></i>
+                                Foreground Color
+                            </label>
+                            <div class="color-input-wrapper">
+                                <input type="color" id="fg-color" class="color-input" value="#000000">
+                                <span class="color-value">#000000</span>
+                            </div>
+                        </div>
+
+                        <div class="color-group">
+                            <label class="option-label">
+                                <i class="far fa-square"></i>
+                                Background Color
+                            </label>
+                            <div class="color-input-wrapper">
+                                <input type="color" id="bg-color" class="color-input" value="#ffffff">
+                                <span class="color-value">#ffffff</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ai-options">
+                        <div class="option-group">
+                            <label class="option-label">
+                                <i class="fas fa-magic"></i>
+                                AI Enhancement
+                            </label>
+                            <div class="toggle-group">
+                                <label class="toggle">
+                                    <input type="checkbox" id="ai-styling">
+                                    <span class="toggle-slider"></span>
+                                    <span class="toggle-label">Smart Styling</span>
+                                </label>
+                                <label class="toggle">
+                                    <input type="checkbox" id="ai-pattern">
+                                    <span class="toggle-slider"></span>
+                                    <span class="toggle-label">Pattern Generation</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="generate-btn" class="generate-btn">
+                        <i class="fas fa-magic"></i>
+                        Generate QR Code
+                    </button>
+                </div>
+
+                <div class="output-section">
+                    <div class="qr-preview">
+                        <div id="qr-container" class="qr-container">
+                            <div class="placeholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>Your QR code will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="download-section" id="download-section" style="display: none;">
+                        <h3 class="download-title">
+                            <i class="fas fa-download"></i>
+                            Download Options
+                        </h3>
+                        <div class="download-buttons">
+                            <button id="download-png" class="download-btn">
+                                <i class="fas fa-file-image"></i>
+                                PNG
+                            </button>
+                            <button id="download-svg" class="download-btn">
+                                <i class="fas fa-vector-square"></i>
+                                SVG
+                            </button>
+                            <button id="download-pdf" class="download-btn">
+                                <i class="fas fa-file-pdf"></i>
+                                PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 AI QR Code Generator. Powered by advanced AI technology.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
